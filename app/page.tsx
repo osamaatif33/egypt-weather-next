@@ -2,8 +2,6 @@ import Link from 'next/link';
 import { getAllSnapshots, describe, aqiLabel } from '@/lib/weather';
 import SearchBox from '@/components/SearchBox';
 
-export const revalidate = 900;
-
 export default async function HomePage() {
   const rows = await getAllSnapshots();
   const hottest = rows
@@ -20,8 +18,8 @@ export default async function HomePage() {
           across Egypt.
         </h1>
         <p className="lede">
-          Every card below is a server component reading live data from Open-Meteo. The page is
-          cached and rebuilt every 15 minutes, so it opens fast without showing stale weather.
+          Every card below is a server component reading live data from Open-Meteo at build time, so the
+          page arrives as static HTML with the readings already in it.
         </p>
         <SearchBox />
         {hottest?.snapshot && (

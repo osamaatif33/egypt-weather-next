@@ -2,9 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { cities, findCity } from '@/lib/cities';
-import { getSnapshot, describe, aqiLabel, REVALIDATE_SECONDS } from '@/lib/weather';
-
-export const revalidate = 900;
+import { getSnapshot, describe, aqiLabel } from '@/lib/weather';
 
 type Params = { slug: string };
 
@@ -105,8 +103,8 @@ export default async function CityPage({ params }: { params: Params }) {
         </ol>
 
         <p className="note">
-          Updated {updated} Cairo time. This page is statically generated and revalidated every{' '}
-          {Math.round(REVALIDATE_SECONDS / 60)} minutes.
+          Updated {updated} Cairo time. This page is statically generated at build time and rebuilt on
+          every deploy.
         </p>
       </section>
     </>

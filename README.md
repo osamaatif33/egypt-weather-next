@@ -1,18 +1,17 @@
 # Egypt Weather Now
 
-Live weather and air quality for Egyptian cities, built to show the parts of Next.js that matter in production.
+Live weather and air quality for Egyptian cities, built with the Next.js App Router in TypeScript.
 
-## What it uses
+Live: https://egypt-weather-next.pages.dev
 
-- **App Router with TypeScript** and React server components: every reading is fetched on the server, so the HTML arrives with data in it.
-- **Incremental static regeneration**: the home page and each city page are static and revalidate every 15 minutes (`export const revalidate = 900`), which keeps them fast without stale weather.
-- **Pre-rendered dynamic routes**: `app/city/[slug]/page.tsx` builds a page per city with `generateStaticParams`, plus `generateMetadata` for per-city titles.
-- **A route handler**: `app/api/search/route.ts` proxies the Open-Meteo geocoding API with its own one hour cache and error handling.
-- **One client component**: the search box (`components/SearchBox.tsx`) is the only part that ships JavaScript beyond React itself.
+## How it is built
 
-## Data
+- **App Router + TypeScript, React server components.** Every reading is fetched on the server, so the HTML arrives with the data already in it. The only client component is the search box.
+- **Static generation.** `next build` exports the whole site (`output: 'export'`). The home page and every city page are rendered at build time, and the city pages come from `generateStaticParams` in `app/city/[slug]/page.tsx`, with `generateMetadata` giving each city its own title.
+- **One client component.** `components/SearchBox.tsx` calls the Open-Meteo geocoding API straight from the browser and lists the matches.
+- **No API keys, no database.** Open-Meteo forecast, air quality and geocoding.
 
-Open-Meteo forecast, air quality and geocoding APIs. No API key, no database.
+The site is deployed on Cloudflare Pages as a direct upload of the exported `out/` directory, so it is rebuilt and re-uploaded on each deploy.
 
 ## Run it
 
@@ -27,5 +26,6 @@ Open http://localhost:3000.
 
 ```bash
 npm run build
-npm start
 ```
+
+The static site lands in `out/`.

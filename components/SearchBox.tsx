@@ -19,10 +19,14 @@ export default function SearchBox() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch(`/api/search?q=${encodeURIComponent(value.trim())}`);
+      const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
+      url.searchParams.set('name', value.trim());
+      url.searchParams.set('count', '5');
+      url.searchParams.set('language', 'en');
+      const res = await fetch(url.toString());
       if (!res.ok) throw new Error('Search is unavailable right now');
-      const data = (await res.json()) as { results: Result[] };
-      setResults(data.results.slice(0, 5));
+      const data = (await res.json()) as { results?: Result[] };
+      setResults((data.results ?? []).slice(0, 5));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
       setResults([]);
